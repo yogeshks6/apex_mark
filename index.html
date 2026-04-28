@@ -1,0 +1,3065 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Mark — We Build Category Leaders</title>
+  <meta name="description"
+    content="Apex Mark is India's premier full-service creative & growth agency. Graphic design, web development, SEO, video editing, paid ads — all under one roof." />
+  <meta name="keywords"
+    content="digital marketing agency India, graphic design, web development, SEO, video editing, Meta ads, Google ads, D2C growth" />
+  <meta name="author" content="Apex Mark" />
+  <meta property="og:title" content="Apex Mark — We Build Category Leaders" />
+  <meta property="og:description" content="Full-service creative & growth agency for ambitious brands." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://apexmark.co" />
+
+  <!-- Fonts: Clash Display + Cabinet Grotesk + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --black: #080B10;
+      --navy: #090F20;
+      --charcoal: #111722;
+      --cyan: #00C6E0;
+      --cyan-dim: rgba(0, 198, 224, 0.15);
+      --mint: #3DFFA0;
+      --gold: #F0C040;
+      --white: #E8F2FF;
+      --muted: rgba(232, 242, 255, 0.45);
+      --border: rgba(0, 198, 224, 0.12);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Global Canvas Background ── */
+    #global-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    /* ── Noise Overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.35;
+    }
+
+    /* All sections above canvas */
+    nav,
+    section,
+    header,
+    footer,
+    .marquee-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── Cursor ── */
+    #cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      background: var(--cyan);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: screen;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, border-radius 0.3s;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(0, 198, 224, 0.45);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      padding: 1.25rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(8, 11, 16, 0.55);
+      border-bottom: 1px solid rgba(0, 198, 224, 0.07);
+      transition: all 0.35s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(8, 11, 16, 0.9);
+      border-bottom-color: rgba(0, 198, 224, 0.15);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    .nav-logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(232, 242, 255, 0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--cyan);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .cta-btn {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.5rem;
+      background: var(--cyan);
+      color: var(--black);
+      border: none;
+      border-radius: 4px;
+      cursor: none;
+      transition: all 0.25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-btn:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(0, 198, 224, 0.4);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 1.5px;
+      background: var(--white);
+      border-radius: 2px;
+      display: block;
+      transition: all 0.3s;
+    }
+
+    /* ── Mobile Nav Menu ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(8, 11, 16, 0.97);
+      z-index: 190;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      backdrop-filter: blur(20px);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--cyan);
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: none;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 9rem 3rem 5rem;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--cyan);
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 8vw, 8.5rem);
+      font-weight: 900;
+      line-height: 0.93;
+      letter-spacing: -0.03em;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-h1 .line {
+      overflow: hidden;
+      display: block;
+    }
+
+    .hero-h1 .line-inner {
+      display: block;
+      transform: translateY(110%);
+      will-change: transform;
+    }
+
+    .cyan {
+      color: var(--cyan);
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+      opacity: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      opacity: 0;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.5rem;
+      border: 1px solid rgba(0, 198, 224, 0.35);
+      color: var(--cyan);
+      border-radius: 4px;
+      cursor: none;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 198, 224, 0.08);
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 3.5rem;
+      flex-wrap: wrap;
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+    }
+
+    .metric-num {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .metric-num span {
+      color: var(--cyan);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .glass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 198, 224, 0.07);
+      border: 1px solid rgba(0, 198, 224, 0.2);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.75rem;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1
+      }
+
+      50% {
+        transform: scale(1.5);
+        opacity: 0.5
+      }
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 3rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 55px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    .scroll-text {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(232, 242, 255, 0.2);
+      writing-mode: vertical-rl;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 0.3
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    /* ── Marquee ── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 198, 224, 0.025);
+      padding: 1.1rem 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 24s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(232, 242, 255, 0.22);
+      padding: 0 2.5rem;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .marquee-item .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* ── Section Common ── */
+    section {
+      padding: 8rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--cyan);
+    }
+
+    .section-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Services Section ── */
+    #services {
+      background: var(--black);
+    }
+
+    .services-intro {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-top: 0.75rem;
+    }
+
+    .services-nav {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .svc-tab {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--muted);
+      background: transparent;
+      cursor: none;
+      transition: all 0.25s;
+    }
+
+    .svc-tab.active,
+    .svc-tab:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 198, 224, 0.07);
+    }
+
+    /* Graphic Design Section */
+    #graphic-design {
+      background: var(--charcoal);
+    }
+
+    #web-dev {
+      background: var(--black);
+    }
+
+    #seo-marketing {
+      background: var(--navy);
+    }
+
+    #video-editing {
+      background: var(--charcoal);
+    }
+
+    #ads {
+      background: var(--black);
+    }
+
+    .service-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+
+    .service-showcase.reverse {
+      direction: rtl;
+    }
+
+    .service-showcase.reverse>* {
+      direction: ltr;
+    }
+
+    .service-text h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-text p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      margin-bottom: 1.75rem;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--cyan);
+    }
+
+    .service-stat {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1.5rem;
+    }
+
+    .sstat-val {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--cyan);
+      line-height: 1;
+    }
+
+    .sstat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-top: 0.25rem;
+    }
+
+    .service-visual {
+      position: relative;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svc-card {
+      position: absolute;
+      background: rgba(17, 23, 34, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .svc-card.main {
+      width: 80%;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(145deg, rgba(9, 15, 32, 0.95), rgba(17, 23, 34, 0.98));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .svc-card.float1 {
+      width: 52%;
+      right: 0;
+      top: 15%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .svc-card.float2 {
+      width: 45%;
+      right: 8%;
+      bottom: 5%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Design visual: color swatches */
+    .design-swatches {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    /* Web dev visual: code block */
+    .code-block {
+      background: rgba(8, 11, 16, 0.95);
+      border: 1px solid rgba(0, 198, 224, 0.1);
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.8;
+      color: rgba(232, 242, 255, 0.5);
+    }
+
+    .code-block .kw {
+      color: var(--cyan);
+    }
+
+    .code-block .str {
+      color: var(--mint);
+    }
+
+    .code-block .cm {
+      color: rgba(232, 242, 255, 0.25);
+    }
+
+    /* SEO visual: bar chart */
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 110px;
+    }
+
+    .cbar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      background: rgba(0, 198, 224, 0.15);
+      border-top: 2px solid var(--cyan);
+    }
+
+    .cbar.lit {
+      background: rgba(0, 198, 224, 0.4);
+    }
+
+    /* Video visual: timeline */
+    .video-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .vtl-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .vtl-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--muted);
+      width: 60px;
+    }
+
+    .vtl-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(0, 198, 224, 0.15);
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vtl-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      border-radius: 4px;
+    }
+
+    .vtl-time {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--muted);
+      width: 35px;
+      text-align: right;
+    }
+
+    /* Ads visual: funnel */
+    .ads-funnel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .funnel-step {
+      border-radius: 6px;
+      padding: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .funnel-val {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* ── Founders Section ── */
+    #founders {
+      background: var(--navy);
+    }
+
+    .founders-intro {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-top: 0.75rem;
+      margin-bottom: 4rem;
+    }
+
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .founder-card {
+      background: rgba(17, 23, 34, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.35s, transform 0.35s;
+      cursor: none;
+    }
+
+    .founder-card:hover {
+      border-color: rgba(0, 198, 224, 0.35);
+      transform: translateY(-5px);
+    }
+
+    .founder-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at top, rgba(0, 198, 224, 0.07), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .founder-card:hover::before {
+      opacity: 1;
+    }
+
+    .founder-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 198, 224, 0.3);
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, rgba(0, 198, 224, 0.25), rgba(61, 255, 160, 0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--cyan);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .founder-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .founder-name {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .founder-role {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+
+    .founder-bio {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .founder-socials {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(0, 198, 224, 0.08);
+      border: 1px solid rgba(0, 198, 224, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover {
+      background: rgba(0, 198, 224, 0.2);
+      border-color: var(--cyan);
+    }
+
+    .founder-quote {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: rgba(0, 198, 224, 0.1);
+      line-height: 1;
+    }
+
+    /* ── About ── */
+    #about {
+      background: var(--charcoal);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+
+    .about-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .pillar {
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(0, 198, 224, 0.03);
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .pillar:hover {
+      border-color: rgba(0, 198, 224, 0.25);
+      background: rgba(0, 198, 224, 0.06);
+    }
+
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: rgba(0, 198, 224, 0.1);
+      border: 1px solid rgba(0, 198, 224, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .pillar-body h4 {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .pillar-body p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 480px;
+    }
+
+    .about-card {
+      position: absolute;
+      background: rgba(9, 15, 32, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .about-card.main {
+      width: 82%;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(160deg, rgba(9, 15, 32, 0.95), rgba(17, 23, 34, 0.98));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .about-card.floating {
+      width: 52%;
+      right: 0;
+      top: 38%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .chart-bars-about {
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      height: 115px;
+      margin-bottom: 1.5rem;
+    }
+
+    .bar-a {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      background: rgba(0, 198, 224, 0.18);
+      border-top: 2px solid var(--cyan);
+    }
+
+    .bar-a.active {
+      background: rgba(0, 198, 224, 0.45);
+    }
+
+    .stat-val-big {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .stat-val-big .up {
+      color: var(--mint);
+      font-size: 0.8rem;
+      margin-left: 0.3rem;
+      font-family: var(--font-body);
+    }
+
+    .floating-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ── Results ── */
+    #results {
+      background: var(--black);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 4rem;
+    }
+
+    .result-card {
+      background: rgba(17, 23, 34, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: none;
+    }
+
+    .result-card:hover {
+      border-color: rgba(0, 198, 224, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .result-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .result-card:hover::after {
+      opacity: 1;
+    }
+
+    .result-brand {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(232, 242, 255, 0.3);
+      margin-bottom: 0.5rem;
+    }
+
+    .result-industry {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+    }
+
+    .result-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .result-val {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .result-val.positive {
+      color: var(--mint);
+    }
+
+    .result-val.neutral {
+      color: var(--cyan);
+    }
+
+    .result-key {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.1rem;
+    }
+
+    /* ── Process ── */
+    #process {
+      background: var(--charcoal);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 5rem;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 7%;
+      right: 7%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 198, 224, 0.3), rgba(0, 198, 224, 0.3), transparent);
+    }
+
+    .step {
+      padding: 0 1.5rem;
+      position: relative;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 198, 224, 0.25);
+      background: rgba(0, 198, 224, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--cyan);
+      margin-bottom: 1.75rem;
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .step:hover .step-num {
+      background: rgba(0, 198, 224, 0.18);
+      border-color: rgba(0, 198, 224, 0.6);
+    }
+
+    .step-title {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── Why Us (new section) ── */
+    #why-us {
+      background: var(--navy);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .why-card {
+      background: rgba(17, 23, 34, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s;
+      cursor: none;
+    }
+
+    .why-card:hover {
+      border-color: rgba(0, 198, 224, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .why-card:hover::before {
+      opacity: 1;
+    }
+
+    .why-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .why-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .why-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── Tech Stack (new section) ── */
+    #tech-stack {
+      background: var(--black);
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+      margin-top: 4rem;
+    }
+
+    .tech-card {
+      background: rgba(17, 23, 34, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: none;
+    }
+
+    .tech-card:hover {
+      border-color: rgba(0, 198, 224, 0.3);
+      transform: translateY(-3px);
+      background: rgba(0, 198, 224, 0.05);
+    }
+
+    .tech-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .tech-name {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Testimonials ── */
+    #testimonials {
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+
+    .testi-track {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 4rem;
+      animation: scrollLeft 35s linear infinite;
+      width: max-content;
+    }
+
+    .testi-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollLeft {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .testi-card {
+      width: 360px;
+      flex-shrink: 0;
+      background: rgba(17, 23, 34, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.3s;
+    }
+
+    .testi-card:hover {
+      border-color: rgba(0, 198, 224, 0.25);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .testi-text {
+      font-size: 0.88rem;
+      color: rgba(232, 242, 255, 0.7);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .testi-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0, 198, 224, 0.3), rgba(61, 255, 160, 0.3));
+      border: 1px solid rgba(0, 198, 224, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: var(--cyan);
+    }
+
+    .testi-name {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .testi-role {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ── CTA Band (new) ── */
+    #cta-band {
+      background: linear-gradient(135deg, rgba(0, 198, 224, 0.12), rgba(9, 15, 32, 0.98));
+      border-top: 1px solid rgba(0, 198, 224, 0.15);
+      border-bottom: 1px solid rgba(0, 198, 224, 0.15);
+      padding: 6rem 3rem;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #cta-band::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0, 198, 224, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-band-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-band-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    /* ── Contact ── */
+    #contact {
+      background: linear-gradient(160deg, var(--charcoal) 0%, var(--black) 100%);
+      position: relative;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      top: -200px;
+      right: -200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 198, 224, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-input,
+    .form-textarea {
+      background: rgba(17, 23, 34, 0.8);
+      border: 1px solid rgba(0, 198, 224, 0.1);
+      border-radius: 8px;
+      padding: 0.875rem 1.1rem;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: rgba(0, 198, 224, 0.5);
+      box-shadow: 0 0 0 3px rgba(0, 198, 224, 0.07);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-input.error {
+      border-color: #ef4444;
+    }
+
+    .error-msg {
+      font-size: 0.73rem;
+      color: #ef4444;
+      margin-top: -0.25rem;
+      display: none;
+    }
+
+    .success-msg {
+      display: none;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--mint);
+      padding: 1.5rem;
+      border: 1px solid rgba(61, 255, 160, 0.25);
+      border-radius: 8px;
+      background: rgba(61, 255, 160, 0.05);
+      text-align: center;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: rgba(0, 198, 224, 0.08);
+      border: 1px solid rgba(0, 198, 224, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .contact-detail h4 {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-detail p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: rgba(5, 7, 12, 1);
+      border-top: 1px solid rgba(0, 198, 224, 0.07);
+      padding: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+
+    .footer-logo span {
+      color: var(--cyan);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(232, 242, 255, 0.2);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      color: rgba(232, 242, 255, 0.25);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* ── Reveal Animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-45px);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(45px);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .stagger-child {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1200px) {
+      .tech-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .service-showcase {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .service-showcase.reverse {
+        direction: ltr;
+      }
+
+      .service-visual {
+        height: 320px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual {
+        height: 320px;
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .process-steps::before {
+        display: none;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tech-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      section {
+        padding: 5rem 1.5rem;
+      }
+
+      #hero {
+        padding: 7rem 1.5rem 3rem;
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .founders-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-metrics {
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cta-band-h2 {
+        font-size: 2rem;
+      }
+    }
+
+    /* ── Hover glow on sections ── */
+    .section-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 198, 224, 0.05), transparent 70%);
+      pointer-events: none;
+      transition: transform 0.4s ease;
+    }
+
+    /* ── Number counter animation ── */
+    .count-up {
+      display: inline;
+    }
+
+    /* ── Split text lines ── */
+    .split-line {
+      overflow: hidden;
+      display: block;
+    }
+
+    .split-inner {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Global mesh canvas (runs everywhere) -->
+  <canvas id="global-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#founders" onclick="closeMobile()">Founders</a>
+    <a href="#results" onclick="closeMobile()">Results</a>
+    <a href="#process" onclick="closeMobile()">Process</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-logo">Apex<span>Mark</span></div>
+    <ul class="nav-links" role="list">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#founders">Founders</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#process">Process</a></li>
+    </ul>
+    <a href="#contact" class="cta-btn">Get Started →</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ████ HERO ████ -->
+  <header id="hero" role="banner">
+    <div class="hero-content">
+      <div class="glass-badge">
+        <span class="pulse-dot"></span>
+        Now accepting new clients — India & Global
+      </div>
+      <div class="eyebrow">Full-Service Creative & Growth Agency</div>
+      <h1 class="hero-h1" aria-label="We Don't Build Brands. We Build Category Leaders.">
+        <span class="line"><span class="line-inner" id="line1">We Don't</span></span>
+        <span class="line"><span class="line-inner" id="line2">Build Brands.</span></span>
+        <span class="line"><span class="line-inner cyan" id="line3">We Build Category</span></span>
+        <span class="line"><span class="line-inner cyan" id="line4">Leaders.</span></span>
+      </h1>
+      <p class="hero-sub" id="heroSub">
+        Graphic design, web development, SEO, video editing, and paid ads — all under one roof. Profit-first growth
+        systems built for founders who demand real results.
+      </p>
+      <div class="hero-actions" id="heroActions">
+        <a href="#contact" class="cta-btn">Book Free Strategy Call →</a>
+        <a href="#results" class="btn-outline">See Results</a>
+      </div>
+    </div>
+
+    <div class="hero-metrics" id="heroMetrics">
+      <div class="metric-item">
+        <div class="metric-num"><span id="ctr-brands">0</span><span>+</span></div>
+        <div class="metric-label">Brands Scaled</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num"><span id="ctr-clients">0</span><span>+</span></div>
+        <div class="metric-label">Happy Clients</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num"><span id="ctr-projects">0</span><span>+</span></div>
+        <div class="metric-label">Projects Delivered</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num"><span id="ctr-years">0</span><span>+</span></div>
+        <div class="metric-label">Years Operating</div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <div class="scroll-text">Scroll</div>
+    </div>
+  </header>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ████ GRAPHIC DESIGN ████ -->
+  <section id="graphic-design" aria-labelledby="gd-heading">
+    <div class="section-label">Creative Studio</div>
+
+    <div class="service-showcase">
+      <div class="service-text reveal-left">
+        <h2 class="section-h2" id="gd-heading">Graphic Design<br>That <span class="cyan">Converts</span></h2>
+        <p>Visual identity that stops thumbs, builds trust, and drives revenue. Every pixel is deliberate — from brand
+          systems to scroll-stopping ad creatives and packaging that commands shelf space.</p>
+        <div class="service-tags">
+          <span class="stag">Brand Identity</span>
+          <span class="stag">Social Creatives</span>
+          <span class="stag">Packaging</span>
+          <span class="stag">Ad Banners</span>
+          <span class="stag">Motion Graphics</span>
+        </div>
+        <div class="service-stat">
+          <div>
+            <div class="sstat-val">3x</div>
+            <div class="sstat-label">Avg. CTR Lift</div>
+          </div>
+          <div>
+            <div class="sstat-val">500+</div>
+            <div class="sstat-label">Creatives Made</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-visual reveal-right">
+        <div class="svc-card main">
+          <div class="design-swatches" aria-hidden="true">
+            <div class="swatch" style="background:#00C6E0"></div>
+            <div class="swatch" style="background:#3DFFA0"></div>
+            <div class="swatch" style="background:#F0C040"></div>
+            <div class="swatch" style="background:#EF4444"></div>
+            <div class="swatch" style="background:#8B5CF6"></div>
+            <div class="swatch" style="background:#F59E0B"></div>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+            <div
+              style="height:60px;flex:2;background:linear-gradient(135deg,rgba(0,198,224,0.3),rgba(61,255,160,0.1));border-radius:8px;border:1px solid rgba(0,198,224,0.2);">
+            </div>
+            <div
+              style="height:60px;flex:1;background:rgba(240,192,64,0.15);border-radius:8px;border:1px solid rgba(240,192,64,0.2);">
+            </div>
+          </div>
+          <div
+            style="font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--white);letter-spacing:-0.02em;">
+            Brand Identity System</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">Primary palette · Typography · Grid</div>
+        </div>
+        <div class="svc-card float1">
+          <div
+            style="font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;">
+            Ad Creative</div>
+          <div
+            style="background:linear-gradient(135deg,rgba(0,198,224,0.2),rgba(61,255,160,0.1));border-radius:8px;height:60px;border:1px solid rgba(0,198,224,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:var(--font-display);font-weight:900;font-size:0.9rem;color:var(--cyan);">+218%
+              CTR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ WEB DEVELOPMENT ████ -->
+  <section id="web-dev" aria-labelledby="wd-heading">
+    <div class="section-label">Digital Engineering</div>
+
+    <div class="service-showcase reverse">
+      <div class="service-text reveal-right">
+        <h2 class="section-h2" id="wd-heading">Websites That<br><span class="cyan">Sell While</span><br>You Sleep</h2>
+        <p>Lightning-fast, conversion-engineered websites and landing pages. We build with modern stacks — Webflow,
+          Shopify, Next.js — optimised for Core Web Vitals, mobile-first, and designed to turn visitors into buyers.</p>
+        <div class="service-tags">
+          <span class="stag">Shopify</span>
+          <span class="stag">Webflow</span>
+          <span class="stag">Next.js</span>
+          <span class="stag">Landing Pages</span>
+          <span class="stag">CRO</span>
+        </div>
+        <div class="service-stat">
+          <div>
+            <div class="sstat-val">+38%</div>
+            <div class="sstat-label">Avg CVR Lift</div>
+          </div>
+          <div>
+            <div class="sstat-val">&lt;1.8s</div>
+            <div class="sstat-label">Load Time Target</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-visual reveal-left">
+        <div class="svc-card main">
+          <div class="code-block">
+            <div><span class="cm">// Conversion-optimised landing page</span></div>
+            <div><span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span>
+              HeroSection() {</div>
+            <div>&nbsp;&nbsp;<span class="kw">return</span> (</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&lt;section <span class="kw">className</span>=<span
+                class="str">"hero"</span>&gt;</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;{headline}&lt;/h1&gt;</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;CTA /&gt;</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/section&gt;</div>
+            <div>&nbsp;&nbsp;)</div>
+            <div>}</div>
+          </div>
+        </div>
+        <div class="svc-card float1">
+          <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">PAGE SPEED
+          </div>
+          <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--mint);">98</div>
+          <div style="font-size:0.7rem;color:var(--muted);">Google PageSpeed Score</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ SEO & MARKETING ████ -->
+  <section id="seo-marketing" aria-labelledby="seo-heading">
+    <div class="section-label">Organic Growth</div>
+
+    <div class="service-showcase">
+      <div class="service-text reveal-left">
+        <h2 class="section-h2" id="seo-heading">SEO & Marketing<br>That <span class="cyan">Compounds</span></h2>
+        <p>Organic visibility that compounds month over month. We build content architectures, technical SEO frameworks,
+          and link profiles that make your brand impossible to ignore — and very hard to unseat.</p>
+        <div class="service-tags">
+          <span class="stag">Technical SEO</span>
+          <span class="stag">Content Strategy</span>
+          <span class="stag">Link Building</span>
+          <span class="stag">Local SEO</span>
+          <span class="stag">Analytics</span>
+        </div>
+        <div class="service-stat">
+          <div>
+            <div class="sstat-val">6.2x</div>
+            <div class="sstat-label">Avg. Traffic Growth</div>
+          </div>
+          <div>
+            <div class="sstat-val">90d</div>
+            <div class="sstat-label">To Page 1 Rankings</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-visual reveal-right">
+        <div class="svc-card main">
+          <div class="chart-bars" aria-hidden="true">
+            <div class="cbar" style="height:25%"></div>
+            <div class="cbar" style="height:38%"></div>
+            <div class="cbar" style="height:45%"></div>
+            <div class="cbar lit" style="height:55%"></div>
+            <div class="cbar" style="height:62%"></div>
+            <div class="cbar lit" style="height:72%"></div>
+            <div class="cbar" style="height:80%"></div>
+            <div class="cbar lit" style="height:100%"></div>
+          </div>
+          <div
+            style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;color:var(--cyan);letter-spacing:-0.04em;">
+            +620% Organic Traffic</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">12 months — D2C Health Brand</div>
+        </div>
+        <div class="svc-card float1">
+          <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">KEYWORD
+            RANK</div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;">
+              <span style="color:rgba(232,242,255,0.6);">best protein powder india</span>
+              <span style="color:var(--mint);font-weight:700;">#1</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;">
+              <span style="color:rgba(232,242,255,0.6);">d2c skincare brand</span>
+              <span style="color:var(--mint);font-weight:700;">#2</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;">
+              <span style="color:rgba(232,242,255,0.6);">organic face serum</span>
+              <span style="color:var(--cyan);font-weight:700;">#4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ VIDEO EDITING ████ -->
+  <section id="video-editing" aria-labelledby="ve-heading">
+    <div class="section-label">Content Production</div>
+
+    <div class="service-showcase reverse">
+      <div class="service-text reveal-right">
+        <h2 class="section-h2" id="ve-heading">Video Editing<br>That <span class="cyan">Hooks</span><br>in 3 Seconds
+        </h2>
+        <p>Direct-response video content engineered for platforms. UGC edits, reels, product videos, and ad creatives —
+          all built with hooks that stop the scroll and CTAs that drive the click.</p>
+        <div class="service-tags">
+          <span class="stag">UGC Editing</span>
+          <span class="stag">Reels & Shorts</span>
+          <span class="stag">Ad Creatives</span>
+          <span class="stag">Product Videos</span>
+          <span class="stag">Testimonials</span>
+        </div>
+        <div class="service-stat">
+          <div>
+            <div class="sstat-val">48h</div>
+            <div class="sstat-label">Turnaround</div>
+          </div>
+          <div>
+            <div class="sstat-val">4x</div>
+            <div class="sstat-label">Avg. Hook Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-visual reveal-left">
+        <div class="svc-card main">
+          <div
+            style="background:rgba(0,0,0,0.6);border-radius:10px;padding:1rem;margin-bottom:1.25rem;border:1px solid rgba(0,198,224,0.1);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+              <span
+                style="font-family:var(--font-mono);font-size:0.62rem;color:var(--muted);">PROJECT_SKINCARE_AD_V3.mp4</span>
+              <span style="font-family:var(--font-mono);font-size:0.62rem;color:var(--cyan);">00:28</span>
+            </div>
+            <div class="video-timeline" aria-hidden="true">
+              <div class="vtl-row">
+                <div class="vtl-label">Video</div>
+                <div class="vtl-bar">
+                  <div class="vtl-fill" style="width:85%"></div>
+                </div>
+                <div class="vtl-time">0:28</div>
+              </div>
+              <div class="vtl-row">
+                <div class="vtl-label">Audio</div>
+                <div class="vtl-bar">
+                  <div class="vtl-fill" style="width:85%;background:linear-gradient(90deg,var(--gold),var(--mint))">
+                  </div>
+                </div>
+                <div class="vtl-time">0:28</div>
+              </div>
+              <div class="vtl-row">
+                <div class="vtl-label">Captions</div>
+                <div class="vtl-bar">
+                  <div class="vtl-fill" style="width:80%;background:linear-gradient(90deg,var(--mint),var(--cyan))">
+                  </div>
+                </div>
+                <div class="vtl-time">0:26</div>
+              </div>
+              <div class="vtl-row">
+                <div class="vtl-label">Hook</div>
+                <div class="vtl-bar">
+                  <div class="vtl-fill" style="width:18%;background:var(--gold)"></div>
+                </div>
+                <div class="vtl-time">0:05</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-family:var(--font-display);font-size:0.95rem;font-weight:800;color:var(--white);">Delivered
+            in 48 hours</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem;">Hook · Story · Proof · CTA framework
+          </div>
+        </div>
+        <div class="svc-card float1">
+          <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">
+            PERFORMANCE</div>
+          <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--gold);">92%</div>
+          <div style="font-size:0.7rem;color:var(--muted);">3-sec View-Through Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ ADS ████ -->
+  <section id="ads" aria-labelledby="ads-heading">
+    <div class="section-label">Paid Media</div>
+
+    <div class="service-showcase">
+      <div class="service-text reveal-left">
+        <h2 class="section-h2" id="ads-heading">Paid Ads That<br><span class="cyan">Print ROAS,</span><br>Not Spend</h2>
+        <p>Profit-first Meta & Google Ads systems. Full-funnel architecture — prospecting, retargeting, retention — with
+          creative that earns attention and copy that converts. We protect your margins while we scale your revenue.</p>
+        <div class="service-tags">
+          <span class="stag">Meta Ads</span>
+          <span class="stag">Google Ads</span>
+          <span class="stag">YouTube Ads</span>
+          <span class="stag">Retargeting</span>
+          <span class="stag">WhatsApp Flows</span>
+        </div>
+        <div class="service-stat">
+          <div>
+            <div class="sstat-val">6.4x</div>
+            <div class="sstat-label">Avg ROAS</div>
+          </div>
+          <div>
+            <div class="sstat-val">↓41%</div>
+            <div class="sstat-label">CAC Reduction</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-visual reveal-right">
+        <div class="svc-card main">
+          <div class="ads-funnel" aria-hidden="true">
+            <div class="funnel-step" style="width:100%;background:rgba(0,198,224,0.08);">
+              <span>Impressions</span><span class="funnel-val">2.4M</span>
+            </div>
+            <div class="funnel-step" style="width:82%;background:rgba(0,198,224,0.1);">
+              <span>Clicks</span><span class="funnel-val">48K</span>
+            </div>
+            <div class="funnel-step" style="width:64%;background:rgba(0,198,224,0.13);">
+              <span>Add to Cart</span><span class="funnel-val">12.4K</span>
+            </div>
+            <div class="funnel-step" style="width:46%;background:rgba(0,198,224,0.18);">
+              <span>Purchases</span><span class="funnel-val">4,200</span>
+            </div>
+            <div class="funnel-step"
+              style="width:30%;background:rgba(0,198,224,0.25);border-color:rgba(0,198,224,0.4);">
+              <span>ROAS</span><span class="funnel-val" style="color:var(--mint);">6.4x</span>
+            </div>
+          </div>
+          <div style="margin-top:1.25rem;font-family:var(--font-display);font-size:0.95rem;font-weight:800;">Real Funnel
+            — D2C Skincare</div>
+        </div>
+        <div class="svc-card float1">
+          <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">META ADS
+          </div>
+          <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--cyan);">8.2x</div>
+          <div style="font-size:0.7rem;color:var(--muted);">Peak ROAS Achieved</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ FOUNDERS ████ -->
+  <section id="founders" aria-labelledby="founders-heading">
+    <div class="section-label">The Team</div>
+    <h2 class="section-h2 reveal" id="founders-heading">Meet the<br><span class="cyan">Founders</span></h2>
+    <p class="founders-intro reveal">Two operators who've built and scaled brands from the ground up. No bloated agency
+      structure — just direct access to decision-makers who care about your growth as much as you do.</p>
+
+    <div class="founders-grid">
+      <div class="founder-card reveal">
+        <div class="founder-quote">"</div>
+        <div class="founder-photo" aria-hidden="true">V</div>
+        <div class="founder-name">Vansh Chadha</div>
+        <div class="founder-role">Co-founder & Growth Strategist</div>
+        <p class="founder-bio">Vansh leads paid media, growth strategy, and client relationships. With a track record of
+          scaling D2C brands from ₹0 to ₹Cr+ in revenue, he's obsessive about unit economics, ROAS, and profit-first
+          thinking. He believes the best marketing is invisible — it just converts.</p>
+        <div class="founder-socials">
+          <a href="https://wa.me/919694547005" class="social-link" title="WhatsApp" target="_blank"
+            rel="noopener">📲</a>
+          <a href="mailto:vansh@apexmark.co" class="social-link" title="Email" target="_blank" rel="noopener">✉</a>
+          <a href="#contact" class="social-link" title="Book a Call">📅</a>
+        </div>
+      </div>
+
+      <div class="founder-card reveal">
+        <div class="founder-quote">"</div>
+        <div class="founder-photo" aria-hidden="true"
+          style="background:linear-gradient(135deg,rgba(240,192,64,0.25),rgba(61,255,160,0.2));color:var(--gold);">A
+        </div>
+        <div class="founder-name">Aakash Sharma</div>
+        <div class="founder-role">Co-founder & Creative Director</div>
+        <p class="founder-bio">Aakash heads creative strategy, design systems, and content production. He's built visual
+          identities for 30+ brands across India and oversees every pixel that leaves the studio. His philosophy: great
+          design is a growth lever, not a cost centre.</p>
+        <div class="founder-socials">
+          <a href="#contact" class="social-link" title="Get in touch">✉</a>
+          <a href="#contact" class="social-link" title="Portfolio">🎨</a>
+          <a href="#contact" class="social-link" title="Book a Call">📅</a>
+        </div>
+      </div>
+
+      <div class="founder-card reveal">
+        <div class="founder-quote">"</div>
+        <div class="founder-photo" aria-hidden="true"
+          style="background:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(0,198,224,0.2));color:#a78bfa;">R</div>
+        <div class="founder-name">Rohan Mehta</div>
+        <div class="founder-role">Co-founder & Tech Lead</div>
+        <p class="founder-bio">Rohan architects the tech stack — from conversion-optimised Shopify stores to custom
+          Next.js builds and automation pipelines. He's delivered 50+ high-performance web properties and specialises in
+          the intersection of code and conversion.</p>
+        <div class="founder-socials">
+          <a href="#contact" class="social-link" title="GitHub">💻</a>
+          <a href="#contact" class="social-link" title="Contact">✉</a>
+          <a href="#contact" class="social-link" title="Book a Call">📅</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ ABOUT ████ -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="section-label">Who We Are</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-h2 reveal-left" id="about-heading">Operators First.<br>Not Just an <span
+            class="cyan">Agency.</span></h2>
+        <p class="reveal-left" style="color:var(--muted);font-size:0.95rem;line-height:1.75;margin-bottom:2rem;">We
+          think like founders because we've operated like founders. No account managers pushing decks. No vanity metrics
+          reports. Just full-service creative and growth systems that compound.</p>
+        <div class="about-pillars">
+          <div class="pillar stagger-child">
+            <div class="pillar-icon">📊</div>
+            <div class="pillar-body">
+              <h4>Data-Driven Decisions Only</h4>
+              <p>Every move backed by MER, ROAS, and LTV data. We follow numbers — not gut feelings.</p>
+            </div>
+          </div>
+          <div class="pillar stagger-child">
+            <div class="pillar-icon">🎨</div>
+            <div class="pillar-body">
+              <h4>Creative That Performs</h4>
+              <p>Design and video that doesn't just look good — it converts, consistently, at scale.</p>
+            </div>
+          </div>
+          <div class="pillar stagger-child">
+            <div class="pillar-icon">🔗</div>
+            <div class="pillar-body">
+              <h4>Full-Stack Accountability</h4>
+              <p>We own the entire stack — design to ads to automation. No handoffs, no gaps, no excuses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal-right">
+        <div class="about-card main">
+          <div class="chart-bars-about" aria-hidden="true">
+            <div class="bar-a" style="height:35%"></div>
+            <div class="bar-a" style="height:52%"></div>
+            <div class="bar-a" style="height:48%"></div>
+            <div class="bar-a active" style="height:68%"></div>
+            <div class="bar-a" style="height:61%"></div>
+            <div class="bar-a active" style="height:85%"></div>
+            <div class="bar-a" style="height:79%"></div>
+            <div class="bar-a active" style="height:100%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+            <div>
+              <div class="stat-val-big">₹4.8Cr <span class="up">↑ 312%</span></div>
+              <div class="floating-label">Revenue Generated — Q1 2025</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-card floating">
+          <div
+            style="font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem;">
+            Live Dashboard</div>
+          <div
+            style="font-family:var(--font-display);font-size:1.6rem;font-weight:900;letter-spacing:-0.04em;color:var(--cyan);">
+            6.4x</div>
+          <div
+            style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:1rem;">
+            Avg. ROAS</div>
+          <div style="display:flex;gap:0.5rem;align-items:center;">
+            <div
+              style="width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse 1.5s ease-in-out infinite;">
+            </div>
+            <span style="font-size:0.73rem;color:var(--muted);">All campaigns live</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ RESULTS ████ -->
+  <section id="results" aria-labelledby="results-heading">
+    <div class="section-label">Proven Results</div>
+    <h2 class="section-h2 reveal" id="results-heading">Numbers That<br>Actually <span class="cyan">Matter</span></h2>
+    <p class="reveal" style="color:var(--muted);max-width:480px;font-size:0.92rem;line-height:1.7;margin-top:0.75rem;">
+      Real brands. Real growth. No cherry-picked edge cases — just compounding results across D2C verticals.</p>
+
+    <div class="results-grid">
+      <article class="result-card reveal">
+        <div class="result-brand">Case Study 01</div>
+        <div class="result-industry">D2C Skincare Brand</div>
+        <div class="result-metrics">
+          <div class="result-metric">
+            <div class="result-val positive">10x</div>
+            <div class="result-key">Revenue Scaled</div>
+          </div>
+          <div class="result-metric">
+            <div class="result-val neutral">₹5L → ₹50L</div>
+            <div class="result-key">In 3 Months</div>
+          </div>
+        </div>
+      </article>
+      <article class="result-card reveal">
+        <div class="result-brand">Case Study 02</div>
+        <div class="result-industry">Fashion & Lifestyle</div>
+        <div class="result-metrics">
+          <div class="result-metric">
+            <div class="result-val positive">↓ 41%</div>
+            <div class="result-key">CAC Reduction</div>
+          </div>
+          <div class="result-metric">
+            <div class="result-val neutral">8.2x</div>
+            <div class="result-key">ROAS on Meta</div>
+          </div>
+        </div>
+      </article>
+      <article class="result-card reveal">
+        <div class="result-brand">Case Study 03</div>
+        <div class="result-industry">Health Supplements</div>
+        <div class="result-metrics">
+          <div class="result-metric">
+            <div class="result-val positive">+220%</div>
+            <div class="result-key">AOV Increase</div>
+          </div>
+          <div class="result-metric">
+            <div class="result-val neutral">3.1x</div>
+            <div class="result-key">LTV in 6 Months</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ████ WHY US ████ -->
+  <section id="why-us" aria-labelledby="why-heading">
+    <div class="section-label">The Difference</div>
+    <h2 class="section-h2 reveal" id="why-heading">Why Ambitious Brands<br>Choose <span class="cyan">Apex Mark</span>
+    </h2>
+    <p class="reveal" style="color:var(--muted);max-width:540px;font-size:0.92rem;line-height:1.75;margin-top:0.75rem;">
+      We're not a cost centre. We're a growth engine. Here's what separates us from every other agency you've spoken to.
+    </p>
+
+    <div class="why-grid">
+      <div class="why-card stagger-child">
+        <div class="why-icon">🏭</div>
+        <div class="why-title">Full-Service Under One Roof</div>
+        <p class="why-desc">Design, development, video, SEO, and ads — all in one team, all aligned on the same goal. No
+          more juggling five vendors or losing time in handoffs.</p>
+      </div>
+      <div class="why-card stagger-child">
+        <div class="why-icon">💰</div>
+        <div class="why-title">Profit-First, Always</div>
+        <p class="why-desc">Revenue without margin is noise. Every decision we make — from creative to targeting — is
+          built to protect and grow your profit, not just your top line.</p>
+      </div>
+      <div class="why-card stagger-child">
+        <div class="why-icon">📈</div>
+        <div class="why-title">Direct Founder Access</div>
+        <p class="why-desc">You work with the founders — not a rotating cast of juniors. We know your brand, your goals,
+          and your numbers. Always.</p>
+      </div>
+      <div class="why-card stagger-child">
+        <div class="why-icon">⚡</div>
+        <div class="why-title">Speed That Compounds</div>
+        <p class="why-desc">Most agencies move at the speed of decks and approval chains. We move at startup speed —
+          test fast, learn fast, scale fast.</p>
+      </div>
+      <div class="why-card stagger-child">
+        <div class="why-icon">🎯</div>
+        <div class="why-title">Creative Built for Performance</div>
+        <p class="why-desc">Our designers think like media buyers and our media buyers think like designers. Every asset
+          is made to convert — not just to impress.</p>
+      </div>
+      <div class="why-card stagger-child">
+        <div class="why-icon">🔬</div>
+        <div class="why-title">Radical Transparency</div>
+        <p class="why-desc">Real reporting. Real numbers. MER, CPA, LTV, cohort data. No hiding behind vanity metrics —
+          you always know exactly where your money goes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ TECH STACK ████ -->
+  <section id="tech-stack" aria-labelledby="tech-heading">
+    <div class="section-label">Our Arsenal</div>
+    <h2 class="section-h2 reveal" id="tech-heading">Tools We Master<br>to <span class="cyan">Win for You</span></h2>
+    <p class="reveal" style="color:var(--muted);max-width:480px;font-size:0.92rem;line-height:1.75;margin-top:0.75rem;">
+      We use the best tools in every category — not the most popular ones. Here's our stack.</p>
+
+    <div class="tech-grid">
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">🛍</div>
+        <div class="tech-name">Shopify</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">⚡</div>
+        <div class="tech-name">Webflow</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">⚛</div>
+        <div class="tech-name">Next.js</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">📊</div>
+        <div class="tech-name">GA4</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">🎯</div>
+        <div class="tech-name">Meta Ads</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">🔍</div>
+        <div class="tech-name">Google Ads</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">🎨</div>
+        <div class="tech-name">Figma</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">🎬</div>
+        <div class="tech-name">Premiere Pro</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">✉</div>
+        <div class="tech-name">Klaviyo</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">💬</div>
+        <div class="tech-name">WhatsApp API</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">🔗</div>
+        <div class="tech-name">Ahrefs</div>
+      </div>
+      <div class="tech-card stagger-child">
+        <div class="tech-icon">📈</div>
+        <div class="tech-name">Hotjar</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ PROCESS ████ -->
+  <section id="process" aria-labelledby="process-heading">
+    <div class="section-label">How We Work</div>
+    <h2 class="section-h2 reveal" id="process-heading">The Growth<br><span class="cyan">Playbook</span></h2>
+
+    <div class="process-steps">
+      <div class="step stagger-child">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Audit & Diagnose</h3>
+        <p class="step-desc">Deep-dive into your funnel, ad accounts, design assets, and unit economics. We find what's
+          leaking before we scale.</p>
+      </div>
+      <div class="step stagger-child">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Build the System</h3>
+        <p class="step-desc">Full-stack architecture — creative, web, SEO, CRM flows, and paid media. Built for profit
+          from day one.</p>
+      </div>
+      <div class="step stagger-child">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Launch & Iterate</h3>
+        <p class="step-desc">Go live with data-backed decisions. Test fast. Kill losers. Double down on winners. No ego,
+          just data.</p>
+      </div>
+      <div class="step stagger-child">
+        <div class="step-num">04</div>
+        <h3 class="step-title">Scale & Compound</h3>
+        <p class="step-desc">Once the machine is profitable, we accelerate. Revenue compounds. CAC drops. You become the
+          category leader.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ TESTIMONIALS ████ -->
+  <section id="testimonials" aria-labelledby="testi-heading" style="padding-bottom:6rem;">
+    <div class="section-label">Client Voices</div>
+    <h2 class="section-h2 reveal" id="testi-heading">Founders Who<br><span class="cyan">Trust Us</span></h2>
+    <div style="overflow:hidden;margin-top:4rem;margin-left:-3rem;margin-right:-3rem;padding:0 3rem;">
+      <div class="testi-track" id="testiTrack"></div>
+    </div>
+  </section>
+
+  <!-- ████ CTA BAND ████ -->
+  <div id="cta-band">
+    <div class="section-label" style="justify-content:center;">Ready?</div>
+    <h2 class="cta-band-h2 reveal">Stop Leaving Revenue<br>on the <span class="cyan">Table.</span></h2>
+    <p class="cta-band-sub reveal">Book a free 30-min strategy call. We'll audit your funnel and show you exactly what
+      we'd do — zero commitment.</p>
+    <div class="hero-actions reveal" style="justify-content:center;">
+      <a href="#contact" class="cta-btn" style="font-size:0.9rem;padding:0.9rem 2.25rem;">Book Free Strategy Call →</a>
+      <a href="https://wa.me/919694547005" class="btn-outline" target="_blank" rel="noopener">WhatsApp Us</a>
+    </div>
+  </div>
+
+  <!-- ████ CONTACT ████ -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Let's Talk Growth</div>
+        <h2 class="section-h2 reveal-left" id="contact-heading">Ready to Become<br>a <span
+            class="cyan">Category</span><br>Leader?</h2>
+        <p class="reveal-left"
+          style="color:var(--muted);font-size:0.92rem;line-height:1.75;margin-top:1rem;margin-bottom:3rem;">Book a free
+          30-minute strategy call. We'll audit your funnel, identify the biggest growth lever, and show you exactly what
+          we'd do — no commitment required.</p>
+        <div class="contact-item reveal-left">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail">
+            <h4>WhatsApp / Call</h4>
+            <p>+91 96945 47005</p>
+          </div>
+        </div>
+        <div class="contact-item reveal-left">
+          <div class="contact-icon">📅</div>
+          <div class="contact-detail">
+            <h4>Book a Call</h4>
+            <p>calendly.com/vanshchadha616/30min</p>
+          </div>
+        </div>
+        <div class="contact-item reveal-left">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-detail">
+            <h4>Website</h4>
+            <p>g4growth.co.in</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label class="form-label" for="fname">Your Name</label>
+            <input class="form-input" type="text" id="fname" name="fname" placeholder="Rahul Sharma"
+              autocomplete="name" />
+            <span class="error-msg" id="fname-err">Please enter your name</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="femail">Email Address</label>
+            <input class="form-input" type="email" id="femail" name="femail" placeholder="rahul@yourbrand.com"
+              autocomplete="email" />
+            <span class="error-msg" id="femail-err">Please enter a valid email</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fbrand">Brand Name & Category</label>
+            <input class="form-input" type="text" id="fbrand" name="fbrand"
+              placeholder="e.g. YourBrand — Skincare D2C" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fservice">Primary Service Needed</label>
+            <select class="form-input" id="fservice" name="fservice" style="cursor:none;">
+              <option value="" disabled selected>Select a service...</option>
+              <option>Graphic Design</option>
+              <option>Web Development</option>
+              <option>SEO & Marketing</option>
+              <option>Video Editing</option>
+              <option>Paid Ads</option>
+              <option>Full-Service Package</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fmessage">What's your biggest growth challenge?</label>
+            <textarea class="form-textarea" id="fmessage" name="fmessage"
+              placeholder="Tell us what's holding you back..."></textarea>
+          </div>
+          <button class="cta-btn" id="submitBtn" type="button" onclick="handleSubmit()"
+            style="font-size:0.85rem;padding:0.875rem 2rem;width:100%;">
+            Book Free Strategy Call →
+          </button>
+          <div class="success-msg" id="successMsg">🎯 Request received! We'll reach out within 24 hours.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ████ FOOTER ████ -->
+  <footer role="contentinfo">
+    <div class="footer-logo">Apex<span>Mark</span></div>
+    <div class="footer-copy">© 2025 Apex Mark. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#graphic-design">Design</a>
+      <a href="#web-dev">Web</a>
+      <a href="#seo-marketing">SEO</a>
+      <a href="#ads">Ads</a>
+      <a href="#founders">Founders</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════ -->
+  <script>
+    // ── Global Mesh Canvas (runs full page) ──────────────────────────
+    (function () {
+      const canvas = document.getElementById('global-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, points = [];
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+
+      function init() {
+        points = [];
+        const count = Math.min(70, Math.floor(W * H / 18000));
+        for (let i = 0; i < count; i++) {
+          points.push({
+            x: Math.random() * W, y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.8 + 0.8
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        for (let i = 0; i < points.length; i++) {
+          for (let j = i + 1; j < points.length; j++) {
+            const dx = points[i].x - points[j].x;
+            const dy = points[i].y - points[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 150) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(0,198,224,${(1 - dist / 150) * 0.12})`;
+              ctx.lineWidth = 0.5;
+              ctx.moveTo(points[i].x, points[i].y);
+              ctx.lineTo(points[j].x, points[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+        points.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0,198,224,0.25)';
+          ctx.fill();
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+        });
+        requestAnimationFrame(draw);
+      }
+
+      resize(); init(); draw();
+      window.addEventListener('resize', () => { resize(); init(); });
+    })();
+
+    // ── Custom Cursor ─────────────────────────────────────────────────
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    });
+
+    (function animRing() {
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    document.querySelectorAll('a, button, .bento-card, .result-card, .pillar, .step, .founder-card, .why-card, .tech-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '22px'; cursor.style.height = '22px'; cursor.style.borderRadius = '6px';
+        cursorRing.style.transform = 'translate(-50%, -50%) scale(1.6)';
+        cursorRing.style.borderColor = 'rgba(0,198,224,0.75)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '10px'; cursor.style.height = '10px'; cursor.style.borderRadius = '50%';
+        cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursorRing.style.borderColor = 'rgba(0,198,224,0.45)';
+      });
+    });
+
+    // ── Hamburger ─────────────────────────────────────────────────────
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('open');
+    });
+    document.getElementById('mobileClose').addEventListener('click', closeMobile);
+    function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+    // ── Navbar scroll ─────────────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ── Marquee content ───────────────────────────────────────────────
+    const marqueeItems = ['Graphic Design', 'Web Development', 'Meta Ads', 'Video Editing', 'SEO & Rankings', 'ROAS Optimization', 'Brand Identity', 'Google Ads', 'UGC Content', 'D2C Growth', 'WhatsApp Flows', 'CRO', 'Shopify Builds', 'Category Leaders', 'Profit-First'];
+    const track = document.getElementById('marqueeTrack');
+    [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'marquee-item';
+      el.innerHTML = `<span class="dot"></span>${item}`;
+      track.appendChild(el);
+    });
+
+    // ── Testimonials ──────────────────────────────────────────────────
+    const testis = [
+      { name: 'Arjun Mehta', role: 'Founder, GlowUp Skincare', initials: 'AM', text: 'We scaled from ₹8L to ₹60L in 4 months. The profit-first approach was a game-changer — our ROAS went from 2.1x to 7.8x. Apex Mark thinks like founders, not vendors.' },
+      { name: 'Priya Singh', role: 'CEO, NaturNest D2C', initials: 'PS', text: 'Their CRO work alone paid for itself 5x. Within 6 weeks our CVR jumped 42% and AOV increased by ₹380. The website they built is genuinely beautiful and converts.' },
+      { name: 'Vikram Rathore', role: 'Co-founder, FitFuel', initials: 'VR', text: 'We had tried 3 agencies before Apex Mark. Night and day difference. They killed bad campaigns without ego, doubled down on winners, and LTV is up 3x.' },
+      { name: 'Sneha Kapoor', role: 'Founder, ThreadHouse', initials: 'SK', text: 'The WhatsApp automation flows generate ₹12L/month in passive revenue. The video ads they made look incredible and perform even better.' },
+      { name: 'Rajan Nair', role: 'Director, WellnessHub', initials: 'RN', text: 'Transparent reporting, no fluff. They show us MER, CPA, LTV — not just impressions. Finally an agency that speaks the language of a founder.' },
+      { name: 'Ananya Bose', role: 'Brand Head, LuxeHome', initials: 'AB', text: '6x ROAS consistently for 8 months. Their graphic design and ad creatives are genuinely stunning — they get both the art and the algorithm.' },
+    ];
+    const testiTrack = document.getElementById('testiTrack');
+    [...testis, ...testis].forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'testi-card';
+      card.innerHTML = `<div class="stars">★★★★★</div><p class="testi-text">"${t.text}"</p><div class="testi-author"><div class="testi-avatar">${t.initials}</div><div><div class="testi-name">${t.name}</div><div class="testi-role">${t.role}</div></div></div>`;
+      testiTrack.appendChild(card);
+    });
+
+    // ── GSAP ──────────────────────────────────────────────────────────
+    gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+    // Hero text reveal
+    gsap.timeline({ delay: 0.25 })
+      .to('#line1', { y: '0%', duration: 1.0, ease: 'power4.out' }, 0)
+      .to('#line2', { y: '0%', duration: 1.0, ease: 'power4.out' }, 0.12)
+      .to('#line3', { y: '0%', duration: 1.0, ease: 'power4.out' }, 0.24)
+      .to('#line4', { y: '0%', duration: 1.0, ease: 'power4.out' }, 0.36)
+      .to('#heroSub', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0.75)
+      .to('#heroActions', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0.9)
+      .to('#heroMetrics', { opacity: 1, duration: 0.7 }, 1.1);
+
+    // Counter animation
+    function animCounter(id, target, dur) {
+      const el = document.getElementById(id);
+      gsap.to({ val: 0 }, {
+        val: target, duration: dur, ease: 'power2.out', delay: 1.2,
+        onUpdate: function () { el.textContent = Math.round(this.targets()[0].val); }
+      });
+    }
+    animCounter('ctr-brands', 35, 1.8);
+    animCounter('ctr-clients', 500, 2.2);
+    animCounter('ctr-projects', 200, 1.7);
+    animCounter('ctr-years', 4, 1.3);
+
+    // Universal scroll reveals
+    gsap.utils.toArray('.reveal').forEach(el => {
+      gsap.fromTo(el, { opacity: 0, y: 45 }, {
+        opacity: 1, y: 0, duration: 0.85, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+      });
+    });
+
+    gsap.utils.toArray('.reveal-left').forEach(el => {
+      gsap.fromTo(el, { opacity: 0, x: -50 }, {
+        opacity: 1, x: 0, duration: 0.85, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+      });
+    });
+
+    gsap.utils.toArray('.reveal-right').forEach(el => {
+      gsap.fromTo(el, { opacity: 0, x: 50 }, {
+        opacity: 1, x: 0, duration: 0.85, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+      });
+    });
+
+    gsap.utils.toArray('.reveal-scale').forEach(el => {
+      gsap.fromTo(el, { opacity: 0, scale: 0.88 }, {
+        opacity: 1, scale: 1, duration: 0.75, ease: 'back.out(1.5)',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+      });
+    });
+
+    // Stagger children
+    document.querySelectorAll('section').forEach(section => {
+      const children = section.querySelectorAll('.stagger-child');
+      if (children.length === 0) return;
+      children.forEach((el, i) => {
+        gsap.fromTo(el, { opacity: 0, y: 40 }, {
+          opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', delay: i * 0.1,
+          scrollTrigger: { trigger: section, start: 'top 75%', toggleActions: 'play none none none' }
+        });
+      });
+    });
+
+    // Service showcase parallax
+    gsap.utils.toArray('.service-visual').forEach(el => {
+      gsap.to(el, {
+        yPercent: -8, ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 }
+      });
+    });
+
+    // Tech cards: wave animation
+    gsap.utils.toArray('.tech-card').forEach((card, i) => {
+      gsap.fromTo(card,
+        { opacity: 0, y: 30, rotateX: 20 },
+        {
+          opacity: 1, y: 0, rotateX: 0, duration: 0.6, ease: 'power3.out', delay: i * 0.06,
+          scrollTrigger: { trigger: '#tech-stack', start: 'top 78%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+
+    // Founder cards: stagger scale-in
+    gsap.utils.toArray('.founder-card').forEach((card, i) => {
+      gsap.fromTo(card,
+        { opacity: 0, y: 50, scale: 0.95 },
+        {
+          opacity: 1, y: 0, scale: 1, duration: 0.75, ease: 'back.out(1.4)', delay: i * 0.15,
+          scrollTrigger: { trigger: '#founders', start: 'top 75%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+
+    // Why-us cards: cascade
+    gsap.utils.toArray('.why-card').forEach((card, i) => {
+      gsap.fromTo(card,
+        { opacity: 0, x: i % 2 === 0 ? -30 : 30, y: 20 },
+        {
+          opacity: 1, x: 0, y: 0, duration: 0.7, ease: 'power3.out', delay: i * 0.1,
+          scrollTrigger: { trigger: '#why-us', start: 'top 78%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+
+    // Process steps
+    gsap.utils.toArray('.step').forEach((step, i) => {
+      gsap.fromTo(step,
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1, y: 0, duration: 0.65, ease: 'power2.out', delay: i * 0.14,
+          scrollTrigger: { trigger: '#process', start: 'top 77%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+
+    // Result cards
+    gsap.utils.toArray('.result-card').forEach((card, i) => {
+      gsap.fromTo(card,
+        { opacity: 0, y: 45, scale: 0.96 },
+        {
+          opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power3.out', delay: i * 0.12,
+          scrollTrigger: { trigger: '#results', start: 'top 80%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+
+    // Section headings: word-by-word (pinned scrub)
+    gsap.utils.toArray('.section-h2').forEach(h2 => {
+      gsap.fromTo(h2, { opacity: 0.1 }, {
+        opacity: 1, duration: 0.5, ease: 'power2.out',
+        scrollTrigger: { trigger: h2, start: 'top 90%', toggleActions: 'play none none none' }
+      });
+    });
+
+    // CTA band glow pulse
+    gsap.to('#cta-band::before', { opacity: 1 });
+
+    // Chart bars animate on scroll
+    gsap.utils.toArray('.cbar, .bar-a').forEach((bar, i) => {
+      const h = bar.style.height;
+      bar.style.height = '0';
+      gsap.to(bar, {
+        height: h, duration: 0.8, ease: 'power3.out', delay: i * 0.07,
+        scrollTrigger: { trigger: bar.closest('section'), start: 'top 80%', toggleActions: 'play none none none' }
+      });
+    });
+
+    // Floating cards bob animation
+    gsap.utils.toArray('.float1, .float2').forEach((el, i) => {
+      gsap.to(el, {
+        y: i % 2 === 0 ? -12 : 12,
+        duration: 2.5 + i * 0.3,
+        ease: 'sine.inOut',
+        repeat: -1, yoyo: true,
+        delay: i * 0.5
+      });
+    });
+
+    // About floating card bob
+    gsap.to('.about-card.floating', { y: -14, duration: 3, ease: 'sine.inOut', repeat: -1, yoyo: true });
+
+    // Horizontal line draws
+    gsap.utils.toArray('.section-label::before').forEach(line => {
+      gsap.fromTo(line, { width: 0 }, {
+        width: '24px', duration: 0.6, ease: 'power2.out',
+        scrollTrigger: { trigger: line, start: 'top 90%' }
+      });
+    });
+
+    // ── Form Validation ────────────────────────────────────────────────
+    function handleSubmit() {
+      const name = document.getElementById('fname');
+      const email = document.getElementById('femail');
+      let valid = true;
+
+      document.querySelectorAll('.error-msg').forEach(e => e.style.display = 'none');
+      document.querySelectorAll('.form-input').forEach(e => e.classList.remove('error'));
+
+      if (!name.value.trim()) { document.getElementById('fname-err').style.display = 'block'; name.classList.add('error'); valid = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { document.getElementById('femail-err').style.display = 'block'; email.classList.add('error'); valid = false; }
+
+      if (valid) {
+        const btn = document.getElementById('submitBtn');
+        btn.textContent = 'Submitting...'; btn.style.opacity = '0.6';
+        setTimeout(() => {
+          btn.style.display = 'none';
+          document.getElementById('successMsg').style.display = 'block';
+          gsap.fromTo('#successMsg', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 });
+        }, 900);
+      }
+    }
+  </script>
+</body>
+
+</html>
